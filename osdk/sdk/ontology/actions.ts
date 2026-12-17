@@ -1,6 +1,3 @@
-export { activatePracticeProfile } from './actions/activatePracticeProfile.js';
-export { draftSupplyRequest } from './actions/draftSupplyRequest.js';
-export { intakeCorrespondence } from './actions/intakeCorrespondence.js';
-export { logPhysaiMeasurement } from './actions/logPhysaiMeasurement.js';
-export { proposeCalendarSlot } from './actions/proposeCalendarSlot.js';
-export { recordGovernorDecision } from './actions/recordGovernorDecision.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
