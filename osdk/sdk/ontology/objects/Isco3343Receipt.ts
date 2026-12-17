@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CalendarOperation } from './CalendarOperation.js';
-import type { OfficeSupplyDraft } from './OfficeSupplyDraft.js';
+import type { Isco3343SchemeEntry } from './Isco3343SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CorrespondenceRecord {
+export namespace Isco3343Receipt {
   export type PropertyKeys =
-    | 'bodyExcerpt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'intakeTimestamp'
-    | 'originChannel'
-    | 'priorityLevel'
-    | 'subjectLine'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly calendarOperations: CalendarOperation.ObjectSet;
-    readonly supplyDrafts: OfficeSupplyDraft.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3343SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyExcerpt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyExcerpt: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace CorrespondenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace CorrespondenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OriginChannel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly originChannel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RootCid'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectLine'
+     *   display name: 'SchemeEntryId'
      */
-    readonly subjectLine: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CorrespondenceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CorrespondenceRecord, CorrespondenceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3343Receipt, Isco3343Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CorrespondenceRecord.Props = keyof CorrespondenceRecord.Props,
-  > = $Osdk.Instance<CorrespondenceRecord, OPTIONS, K>;
+    K extends keyof Isco3343Receipt.Props = keyof Isco3343Receipt.Props,
+  > = $Osdk.Instance<Isco3343Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CorrespondenceRecord.Props = keyof CorrespondenceRecord.Props,
+    K extends keyof Isco3343Receipt.Props = keyof Isco3343Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CorrespondenceRecord extends $ObjectTypeDefinition {
+export interface Isco3343Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CorrespondenceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3343Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CorrespondenceRecord.ObjectSet;
-    props: CorrespondenceRecord.Props;
-    linksType: CorrespondenceRecord.Links;
-    strictProps: CorrespondenceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CorrespondenceRecord';
-    description: 'An inbound or outbound correspondence item managed by the executive support actor, tracked through the intake-advise-govern-decide pipeline.';
-    displayName: 'Correspondence Record';
+    objectSet: Isco3343Receipt.ObjectSet;
+    props: Isco3343Receipt.Props;
+    linksType: Isco3343Receipt.Links;
+    strictProps: Isco3343Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3343Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3343.';
+    displayName: 'ISCO-3343 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface CorrespondenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      calendarOperations: $ObjectMetadata.Link<CalendarOperation, true>;
-      supplyDrafts: $ObjectMetadata.Link<OfficeSupplyDraft, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3343SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BodyExcerpt'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyExcerpt: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface CorrespondenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface CorrespondenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'ReceiptId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginChannel'
+       *   display name: 'RepositoryAnchorId'
        */
-      originChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RootCid'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectLine'
+       *   display name: 'SchemeEntryId'
        */
-      subjectLine: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CorrespondenceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CorrespondenceRecord';
+    rid: 'ri.Isco3343Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CorrespondenceRecord = {
+export const Isco3343Receipt = {
   type: 'object',
-  apiName: 'CorrespondenceRecord',
+  apiName: 'Isco3343Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CorrespondenceRecord',
+    rid: 'ri.Isco3343Receipt',
   },
-} satisfies CorrespondenceRecord & { internalDoNotUseMetadata: { rid: string } } as CorrespondenceRecord;
+} satisfies Isco3343Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3343Receipt;
